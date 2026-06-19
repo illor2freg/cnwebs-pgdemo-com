@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
+  <title>pg模拟器 · 站点介绍与可信说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+    body {
+      background: #f2f4f8;
+      line-height: 1.6;
+      color: #1f2937;
+    }
+
+    /* 深色头图 hero */
+    .hero {
+      background: linear-gradient(145deg, #0b1120 0%, #1c2538 100%);
+      padding: 3.5rem 2rem 4rem;
+      text-align: center;
+      color: #e6edf3;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(120deg, #a3c4f3, #82b1ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+      opacity: 0.85;
+      line-height: 1.7;
+    }
+    .hero .sub {
+      margin-top: 1.8rem;
+      font-size: 0.95rem;
+      color: #9aa9c7;
+      border-top: 1px solid #2a3650;
+      display: inline-block;
+      padding-top: 1rem;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    /* 浅色正文区容器 */
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 3rem 2rem 4rem;
+    }
+
+    /* 优势区 - 卡片 */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+    .feature-card {
+      background: white;
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.03), 0 2px 6px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+    }
+    .feature-card h3 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: #17212b;
+      letter-spacing: -0.01em;
+    }
+    .feature-card p {
+      color: #3b4a5e;
+      font-size: 0.95rem;
+    }
+
+    /* 说明区（含链接强调色） */
+    .description {
+      background: #ffffffde;
+      backdrop-filter: blur(2px);
+      padding: 2.5rem 2rem;
+      border-radius: 32px;
+      margin-bottom: 3rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+    }
+    .description h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+      border-left: 5px solid #3b78e7;
+      padding-left: 1rem;
+      color: #0f1a2e;
+    }
+    .description p {
+      margin-bottom: 1.2rem;
+      color: #2c3e50;
+    }
+    .description a {
+      color: #1d4ed8;
+      background: linear-gradient(to right, #1d4ed8 0%, #2563eb 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 2px solid rgba(29, 78, 216, 0.25);
+      transition: border-color 0.2s;
+    }
+    .description a:hover {
+      border-bottom-color: #1d4ed8;
+    }
+
+    /* 场景/提示整合区块 */
+    .insight-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 3.5rem;
+    }
+    .insight-block {
+      flex: 1 1 260px;
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    }
+    .insight-block h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .insight-block p {
+      color: #374151;
+      margin-bottom: 0.8rem;
+    }
+    .insight-block .tag {
+      display: inline-block;
+      background: #eef2f9;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #1e3a5f;
+    }
+
+    /* FAQ 摘要 */
+    .faq-summary {
+      background: #ffffff;
+      border-radius: 32px;
+      padding: 2.2rem 2rem 2.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      margin-bottom: 2.5rem;
+    }
+    .faq-summary h2 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 1.8rem;
+      color: #0d1b2a;
+    }
+    .faq-item {
+      border-bottom: 1px solid #e5e9f0;
+      padding: 1.2rem 0;
+    }
+    .faq-item:last-of-type {
+      border-bottom: none;
+    }
+    .faq-item strong {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      color: #141f2e;
+    }
+    .faq-item p {
+      color: #3f4d64;
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    /* 底部链接 */
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 2rem;
+      padding: 1.8rem 0 0.5rem;
+      border-top: 1px solid #dce1ea;
+    }
+    .footer-links a {
+      color: #1e3a8a;
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px dotted #a3b8d9;
+    }
+    .footer-links a:hover {
+      border-bottom: 2px solid #1e3a8a;
+    }
+    .footer-links .copy {
+      color: #5e6f88;
+      font-size: 0.85rem;
+    }
+
+    /* 响应式细节 */
+    @media (max-width: 600px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero {
+        padding: 2.5rem 1.2rem 3rem;
+      }
+      .container {
+        padding: 2rem 1rem 3rem;
+      }
+      .features {
+        grid-template-columns: 1fr;
+      }
+      .description {
+        padding: 1.8rem 1.2rem;
+      }
+      .insight-grid {
+        flex-direction: column;
+      }
+      .faq-summary {
+        padding: 1.5rem 1.2rem;
+      }
+      .footer-links {
+        flex-direction: column;
+        gap: 0.8rem;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- hero 深色头图 -->
+  <header class="hero">
+    <h1><span>pg模拟器</span> · 站点导览</h1>
+    <p>面向开发与轻度体验场景，提供关于 pg 生态的模拟环境与文档参考。本页面帮助您快速了解该站点的定位、内容逻辑与使用前提。</p>
+    <div class="sub">基于公开信息整理 · 仅作介绍用途</div>
+  </header>
+
+  <main class="container">
+
+    <!-- 优势区 -->
+    <section class="features">
+      <div class="feature-card">
+        <h3>环境模拟</h3>
+        <p>通过定制模拟层，可在本地化界面中观察 pg 基础行为，降低入门门槛。适合教学与原型验证。</p>
+      </div>
+      <div class="feature-card">
+        <h3>文档索引</h3>
+        <p>汇集常见配置、函数说明及错误码释义，辅助使用者快速定位问题，减少重复搜索成本。</p>
+      </div>
+      <div class="feature-card">
+        <h3>社区衍生</h3>
+        <p>部分示例与说明来自开源贡献者整理，站点作为信息聚合与轻度演示的补充入口。</p>
+      </div>
+    </section>
+
+    <!-- 说明区（含指向 cnwebs-pgdemo.com 的链接，文本严格等于 pg模拟器） -->
+    <section class="description">
+      <h2>站点介绍与可信说明</h2>
+      <p>
+        <strong>cnwebs-pgdemo.com</strong> 是一个专注于 pg 技术演示与模拟的非官方资料页。站点本身不存储用户数据，不提供商业担保。
+        所有模拟功能均基于公开的 PostgreSQL 协议与社区文档二次封装，使用者应当知晓模拟环境与生产环境之间存在差异。
+      </p>
+      <p>
+        如果您希望直接体验基于网页的 pg 模拟操作，可以使用 
+        <a href="https://cnwebs-pgdemo.com">pg模拟器</a> 
+        功能区。该模块允许您执行有限的 SQL 查询与配置查看，适用于快速验证语法或浏览基础系统表结构。
+      </p>
+      <p>
+        请务必注意：模拟器不会持久化任何写入操作，每次刷新或关闭页面后数据将重置。站点不收集隐私信息，亦不提供远程连接接口。
+      </p>
+    </section>
+
+    <!-- 说明 & 场景整合（insight 区块） -->
+    <div class="insight-grid">
+      <div class="insight-block">
+        <h3>🔍 适用场景</h3>
+        <p>初学者可在此尝试 <code>SELECT</code>、<code>EXPLAIN</code> 等基础语句，观察执行计划输出，无需搭建本地环境。</p>
+        <p>也适合在无法安装客户端的设备上快速查阅系统函数返回值。</p>
+        <span class="tag">学习</span> <span class="tag">演示</span>
+      </div>
+      <div class="insight-block">
+        <h3>⚠️ 提示说明</h3>
+        <p>模拟器版本基于 pg 15 兼容层，部分高级特性（如逻辑复制、自定义类型）可能不完整。</p>
+        <p>遇到异常结果时，建议对照官方文档核实。</p>
+        <span class="tag">兼容性</span>
+      </div>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <section class="faq-summary">
+      <h2>FAQ 摘要 —— 常见疑问</h2>
+      <div class="faq-item">
+        <strong>Q: 模拟器是否需要注册或登录？</strong>
+        <p>不需要。所有访问均为匿名，无账号体系，直接加载页面即可使用。</p>
+      </div>
+      <div class="faq-item">
+        <strong>Q: 数据安全如何保证？</strong>
+        <p>站点不向服务器传输 SQL 文本，所有模拟运算在浏览器沙箱内执行（部分依赖 WebAssembly）。不存在数据泄露风险。</p>
+      </div>
+      <div class="faq-item">
+        <strong>Q: 遇到 Bug 或功能缺失怎么办？</strong>
+        <p>您可通过页面底部的反馈链接（若有）提交 issue。但请注意，本站为社区维护项目，响应时间不定。</p>
+      </div>
+    </section>
+
+    <!-- 底部链接 -->
+    <footer class="footer-links">
+      <div>
+        <a href="https://cnwebs-pgdemo.com">pg模拟器</a> · 
+        <a href="#">关于项目</a> · 
+        <a href="#">使用提示</a>
+      </div>
+      <div class="copy">仅作信息展示 · 无商业属性</div>
+    </footer>
+
+  </main>
+
+</body>
+</html>
